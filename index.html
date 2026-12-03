@@ -3,66 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20182c">
   <title>依眸音乐 · EMOusic</title>
-  <meta name="description" content="依眸音乐是基于 Vue 2 的单页音乐播放器项目，记录明暗主题、黑胶播放界面和歌词交互的设计。">
+  <meta name="description" content="依眸音乐是面向手机浏览器的 Vue 2 单页音乐项目。查看黑胶播放、逐句歌词、迷你播放器与明暗双主题的界面设计。">
   <link rel="canonical" href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="依眸音乐 · EMOusic">
-  <meta property="og:description" content="依眸音乐是基于 Vue 2 的单页音乐播放器项目，记录明暗主题、黑胶播放界面和歌词交互的设计。">
-  <meta property="og:url" content="https://huahua-technophile.github.io/EMOsic--FeelEmo/">
   <meta property="og:locale" content="zh_CN">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="依眸音乐 · EMOusic">
+  <meta property="og:description" content="为深夜设计的移动端音乐界面，带有黑胶播放页、逐句歌词与明暗双主题。">
+  <meta property="og:url" content="https://huahua-technophile.github.io/EMOsic--FeelEmo/">
+  <meta property="og:image" content="https://huahua-technophile.github.io/EMOsic--FeelEmo/assets/emosic-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="依眸音乐，深紫色背景与一张粉紫色唱片">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="依眸音乐 · EMOusic">
-  <meta name="twitter:description" content="依眸音乐是基于 Vue 2 的单页音乐播放器项目，记录明暗主题、黑胶播放界面和歌词交互的设计。">
-  <style>
-    :root { --accent: #4d35a5; --tint: #f1ecfb; --surface: #faf8ff; }
-    :root { color-scheme: light; font-family: system-ui, 'Microsoft YaHei', sans-serif; line-height: 1.65; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--surface); color: #191b26; }
-a { color: var(--accent); text-underline-offset: .2em; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.skip { position: absolute; top: .6rem; left: .6rem; padding: .65rem; background: white; transform: translateY(-150%); }
-.skip:focus { transform: none; }
-.shell { width: min(64rem, calc(100% - 2.5rem)); margin-inline: auto; }
-.top { padding: 1rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; font-size: .91rem; }
-.top a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.category { margin: 0; color: var(--accent); font-weight: 700; }
-.hero { background: var(--tint); border-radius: clamp(1rem, 3vw, 2.4rem); border: 1px solid color-mix(in srgb, var(--accent) 17%, transparent); padding: clamp(1.4rem, 6.5vw, 5rem); }
-h1 { margin: 0; color: #191b26; font-size: clamp(2.2rem, 7vw, 4.75rem); line-height: 1.13; letter-spacing: -.04em; overflow-wrap: anywhere; }
-.lede { max-width: 39em; margin: 1.15rem 0 0; font-size: clamp(1rem, 2vw, 1.25rem); }
-.actions { display: flex; flex-wrap: wrap; gap: .45rem 1rem; align-items: center; margin-top: 1.5rem; }
-.actions a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.button { padding: .48rem .94rem; background: var(--accent); color: white; border-radius: .55rem; font-weight: 650; text-decoration: none; }
-.button:hover { text-decoration: underline; }
-.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin: 1rem 0; }
-article { background: white; border: 1px solid #dde0e7; border-radius: 1rem; padding: clamp(1rem, 2.7vw, 1.75rem); }
-h2 { font-size: 1.17rem; margin: 0 0 .4rem; line-height: 1.45; }
-article p { margin: 0; color: #3c4150; }
-footer { color: #454a58; padding: .6rem 0 2rem; font-size: .92rem; }
-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: .8rem; }
-@media (max-width: 40rem) { .details { grid-template-columns: 1fr; } }
-  </style>
+  <meta name="twitter:description" content="为深夜设计的移动端音乐界面，带有黑胶播放页、逐句歌词与明暗双主题。">
+  <meta name="twitter:image" content="https://huahua-technophile.github.io/EMOsic--FeelEmo/assets/emosic-cover.png">
+  <meta name="twitter:image:alt" content="依眸音乐，深紫色背景与一张粉紫色唱片">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip" href="#content">跳到项目介绍</a>
-  <header class="shell top">
-    <p class="category">Vue 2 音乐界面</p>
-    <a href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo">GitHub 仓库</a>
-  </header>
-  <main class="shell" id="content" tabindex="-1">
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title">依眸音乐 · EMOusic</h1>
-      <p class="lede">依眸音乐是基于 Vue 2 的单页音乐播放器项目，记录明暗主题、黑胶播放界面和歌词交互的设计。</p>
-      <nav class="actions" aria-label="项目链接">
-        <a class="button" href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/main/README.md">查看 README</a>
-        
+<body id="top">
+  <a class="skip" href="#content">跳到正文</a>
+  <div class="opening">
+    <header class="site-header wrap">
+      <a class="wordmark" href="#top" aria-label="依眸音乐首页"><span class="record-mark" aria-hidden="true"></span>EMOusic</a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#gallery">界面预览</a>
+        <a href="#run">本地运行</a>
+        <a class="repo-link" href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
-    </section>
-    <section class="details" aria-label="项目详情">
-      <article><h2>从迷你播放器到黑胶播放页</h2><p>迷你播放器支持横向切歌。展开播放页可以查看黑胶式唱片界面，并通过歌词跳转播放进度。</p></article>
-      <article><h2>界面设计</h2><p>深紫色和乳白色分别用于暗色与亮色主题。项目用动效和半透明层区分播放、搜索与浏览视图。</p></article>
-    </section>
-  </main>
-  <footer class="shell"><p>这是源码项目介绍。运行方式与 API 子模块见 README。</p></footer>
+    </header>
+    <main id="content" tabindex="-1">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <p class="kicker">移动端音乐界面</p>
+          <h1>依眸音乐 <span lang="en">EMOusic</span></h1>
+          <p class="tagline">静心感受深夜里的忧伤</p>
+          <p class="lede">一个写了十四个夜晚的 Vue 2 音乐项目。横滑切到下一首，展开唱片，再点一句歌词接着听。</p>
+          <div class="actions">
+            <a class="button" href="#gallery">看界面预览 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/main/README.md">阅读项目文档 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <div class="art" aria-hidden="true">
+            <div class="grain"></div>
+            <div class="light-flare"></div>
+            <div class="record">
+              <div class="record-center"><span>EMOusic</span></div>
+            </div>
+            <div class="tonearm"><i></i></div>
+          </div>
+          <figcaption>黑胶唱片概念图</figcaption>
+        </figure>
+      </div>
+      <section class="features wrap" aria-labelledby="feature-title">
+        <h2 id="feature-title">从一首歌开始</h2>
+        <div class="feature-list">
+          <article>
+            <span class="motif motif-rotate" aria-hidden="true"></span>
+            <h3>翻到唱片那一面</h3>
+            <p>展开播放页，黑胶和唱针构成播放界面。横向滑动可以切换曲目。</p>
+          </article>
+          <article>
+            <span class="motif motif-lines" aria-hidden="true"></span>
+            <h3>跟着歌词听</h3>
+            <p>歌词左对齐，随进度滚动。点到哪一句，播放进度就跳到哪一句。</p>
+          </article>
+          <article>
+            <span class="motif motif-search" aria-hidden="true"></span>
+            <h3>从一首歌找到更多</h3>
+            <p>在发现页浏览歌单，或按单曲、专辑、歌手、歌单和用户搜索。</p>
+          </article>
+        </div>
+      </section>
+      <section class="preview" id="gallery" aria-labelledby="preview-title">
+        <div class="wrap preview-grid">
+          <div class="preview-copy">
+            <h2 id="preview-title">同一个界面，<br>两种光线。</h2>
+            <p>最初选了深紫和乳白：深夜收住界面的亮度，白天让内容轻一点。两套配色用在同一份搜索页布局里。</p>
+            <p>半透明背景和过渡动效从播放器延伸到其他页面，尤其是展开黑胶与返回浏览时。</p>
+            <a class="text-link" href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/tree/main/src">查看前端源码 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="screens">
+            <figure class="screen screen-dark">
+              <a class="phone" href="assets/search-dark.png" aria-label="查看深色主题完整截图">
+                <img src="assets/search-dark.png" alt="深色主题的搜索界面，顶部是搜索框，下方为搜索建议和历史记录" width="727" height="1574" loading="lazy" decoding="async">
+              </a>
+              <figcaption><span aria-hidden="true"></span>深色主题</figcaption>
+            </figure>
+            <figure class="screen screen-light">
+              <a class="phone" href="assets/search-light.png" aria-label="查看浅色主题完整截图">
+                <img src="assets/search-light.png" alt="浅色主题的搜索界面，浅灰背景上呈现与深色主题相同的布局" width="727" height="1574" loading="lazy" decoding="async">
+              </a>
+              <figcaption><span aria-hidden="true"></span>浅色主题</figcaption>
+            </figure>
+            <p class="screen-note">两张 2023 年原始截图，分别展示深色与浅色主题。 <a href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/690cd448592af3967557a7f0b24861636e8e8528/README.md#-项目预览">截图出处</a></p>
+          </div>
+        </div>
+      </section>
+      <section class="setup" id="run" aria-labelledby="run-title">
+        <div class="wrap setup-grid">
+          <div>
+            <h2 id="run-title">在本机试一试</h2>
+            <p>项目用 Vue 2 和 Vant 2 搭建。先启动仓库锁定的 API 子模块，再把前端的 API 地址指向自己的环境。</p>
+            <p class="setup-note">搜索、登录和播放依赖后端与上游服务。API 子模块的原仓库已归档。</p>
+          </div>
+          <div class="terminal">
+            <div class="terminal-label"><span aria-hidden="true"></span>克隆仓库</div>
+            <pre><code>git clone https://github.com/HuaHua-Technophile/EMOsic--FeelEmo.git
+cd EMOsic--FeelEmo</code></pre>
+            <a href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/main/README.md#在本机运行">查看完整运行说明 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-content"><span class="wordmark"><span class="record-mark" aria-hidden="true"></span>EMOusic</span><a href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo">HuaHua-Technophile / EMOsic--FeelEmo <span aria-hidden="true">↗</span></a></div>
+    </footer>
+  </div>
 </body>
 </html>
