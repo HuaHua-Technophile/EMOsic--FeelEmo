@@ -8,7 +8,7 @@
 
 这是我用 14 个晚上做的 Vue 2 音乐播放器，主要面向手机浏览器。深紫与乳白两套主题来自同一个念头：给深夜的听歌留一点地方。
 
-[在线介绍](https://huahua-technophile.github.io/EMOsic--FeelEmo/) · [两套界面](#界面预览) · [本地运行](#在本机运行) · [读源码](#源码导航)
+[介绍](https://huahua-technophile.github.io/EMOsic--FeelEmo/) · [界面](#界面预览) · [运行](#在本机运行) · [源码](#源码导航)
 
 ## 界面预览
 
@@ -20,7 +20,7 @@
 
 这是同一套搜索界面的深色与浅色截图。保留了当时的页面内容，颜色是比较的重点。
 
-[打开深色原图](docs/media/emosic-search-dark.png) · [打开浅色原图](docs/media/emosic-search-light.png) · [历史截图出处](https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/690cd448592af3967557a7f0b24861636e8e8528/README.md#-项目预览)
+[深色原图](docs/media/emosic-search-dark.png) · [浅色原图](docs/media/emosic-search-light.png) · [截图出处](https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/690cd448592af3967557a7f0b24861636e8e8528/README.md#-项目预览)
 
 > 首图是生成的唱片插画。主题对照取自两张原始界面截图。
 
