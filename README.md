@@ -2,49 +2,57 @@
 
 <p align="center">
   <a href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">
-    <img src="docs/showcase/readme-banner.jpg" width="1200" alt="依眸音乐，深紫夜色中唱针俯在黑胶唱片上。">
+    <img src="docs/showcase/readme-banner.jpg" width="1200" alt="项目插画，深紫色的唱片与唱针。">
   </a>
 </p>
 
-这是我用 14 个晚上做的 Vue 2 音乐播放器，主要面向手机浏览器。深紫与乳白两套主题来自同一个念头：给深夜的听歌留一点地方。
+**依眸音乐是一款主要给手机浏览器用的 Vue 2 播放器。** 选一首歌，底部的小播放器会跟着你在发现页和搜索页之间走。想细听时就把唱片展开，也可以点歌词，回到想重听的那一句。
 
-[介绍](https://huahua-technophile.github.io/EMOsic--FeelEmo/) · [界面](#界面预览) · [运行](#在本机运行) · [源码](#源码导航)
+<p align="center">
+  <a href="#界面预览">🎧 看两套主题</a> · <a href="#找到一首歌以后">💿 跟一首歌</a>
+</p>
+<p align="center">
+  <a href="#在本机运行">🛠️ 本机运行</a> · <a href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">项目介绍</a>
+</p>
+
+> 🌙 静心感受深夜里的忧伤。这个播放器是我用 14 个夜晚做出来的。
 
 ## 界面预览
 
 <p align="center">
   <a href="docs/showcase/theme-preview.jpg">
-    <img src="docs/showcase/theme-preview.jpg" width="1040" alt="2023 年搜索页原始截图对照。左侧深紫，右侧浅色，均显示搜索建议、历史记录和列表。">
+    <img src="docs/showcase/theme-preview.jpg" width="1040" alt="2023 年的两张搜索页截图。左为深紫，右为乳白，同一布局包含搜索建议、历史记录和热搜。">
   </a>
 </p>
 
-这是同一套搜索界面的深色与浅色截图。保留了当时的页面内容，颜色是比较的重点。
+**同一个搜索页，两种夜色。** 左右对照用的是 2023 年原始界面截图，可以直接看出搜索框、历史与热搜榜在两套配色里的区别。封面上的唱片是后来为项目介绍制作的插画。
 
-[深色原图](docs/media/emosic-search-dark.png) · [浅色原图](docs/media/emosic-search-light.png) · [截图出处](https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/690cd448592af3967557a7f0b24861636e8e8528/README.md#-项目预览)
+[深色原图](docs/media/emosic-search-dark.png) · [浅色原图](docs/media/emosic-search-light.png) · [最初的界面档案](https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/690cd448592af3967557a7f0b24861636e8e8528/README.md#-项目预览)
 
-> 首图是生成的唱片插画。主题对照取自两张原始界面截图。
+我当时从酷狗音乐概念版、QQ 音乐、波点音乐和网易云音乐里找过参考。深紫和乳白是这套界面的底色，页面之间切换时，半透明面板还会露出下层内容。大播放器保留了唱片和唱针，歌词则做成左对齐，顺着每行读就行。
 
 ## 找到一首歌以后
 
-- **继续逛也能换歌。** 选曲后底部出现迷你播放器。在浏览其他页面时，可以从那里横滑切歌，或者打开播放列表。
-- **想细听就展开唱片。** 完整播放页把唱片和唱针放在一起，横向切换和小播放器是同一套播放体验。
-- **点歌词回到那一句。** 歌词左对齐并随进度滚动。点一句，就跳到对应时间。
+可以从发现页的歌单开始，或者到搜索页按歌曲、专辑、歌手、歌单和用户找。要走一遍播放器的交互，在本机选一首能播放、带同步歌词的曲目，按下面三步看。
 
-搜索页可以按歌曲、专辑、歌手、歌单和用户筛选，发现页则从歌单入手。我借鉴过酷狗音乐概念版、QQ 音乐、波点音乐和网易云音乐的界面，再把能用在这套播放器上的操作做进来。
+1. **选中曲目，再回到列表。** 底部应出现迷你播放器。若播放列表里已经有相邻曲目，横滑就能切换。
+2. **打开完整播放页。** 点底部的小播放器，进入带唱片和唱针的播放页。这里也可以横滑切歌。
+3. **点到没听清的那句。** 在歌词页点一句，看播放位置是否跳到对应时间。当前歌词行会随播放进度更新。
+
+> [!NOTE]
+> 项目介绍页可以直接看截图和交互说明。要搜索或播放，先启动本机前端和仓库锁定的 API 服务。这个 API 的上游项目已归档，接口和具体曲目的可用性取决于上游。
 
 ## 顺着一首歌读代码
 
-| 你在界面上做的事 | 接下来可以看哪段代码 |
+| 想弄清什么 | 从哪里看 |
 | --- | --- |
-| 在发现页或搜索页选中一首歌，再返回浏览 | [应用框架](src/App.vue)根据选曲状态显示底部播放器。还没选曲时，这条播放器不会出现。 |
-| 想从小播放器打开完整的唱片界面 | [黑胶播放页](src/components/bigPlayer.vue)把唱片、唱针和滑动切歌放在同一处。 |
-| 某句歌词没听清，点回那一句 | [歌词组件](src/components/son/lyricRendering.vue)把对应的时间交给播放器，并根据进度更新当前行。 |
-
-想看配色时，先用上面的两张搜索页对照。想看这些交互，可从同一首歌依次经过迷你播放器、完整播放页和歌词。截图是旧版记录，实际搜索、登录、播放仍需要本机前端与 API 一起运行。
+| 为什么选曲前没有迷你播放器？ | [应用框架](src/App.vue)根据选曲状态显示底部播放器。 |
+| 唱片的切换与唱针放在哪里？ | [完整播放页](src/components/bigPlayer.vue)把唱片、唱针和滑动切歌放在一起。 |
+| 点击歌词怎么跳到那一秒？ | [歌词组件](src/components/son/lyricRendering.vue)把那一行的时间交给播放器。 |
 
 ## 在本机运行
 
-需要 Git、Node.js（含 npm）和 pnpm。网页与 API 分开启动。
+需要 Git、Node.js（含 npm）和 pnpm。开两个终端，一个跑 API，一个跑前端。
 
 ### 1. 获取前端与固定版本的 API
 
@@ -55,11 +63,9 @@ git -c "url.https://github.com/.insteadOf=git@github.com:" submodule update --in
 pnpm install
 ~~~
 
-[API 子模块](https://github.com/Binaryify/NeteaseCloudMusicApi) 的旧锁文件引用了部分已失效的镜像。下面的命令仅为本次安装使用 npm 官方源，并按该子模块的依赖声明解析。
-
 ### 2. 启动 API 与前端
 
-另开一个终端，在仓库根目录执行：
+[API 子模块](https://github.com/Binaryify/NeteaseCloudMusicApi)的旧锁文件引用了部分已失效的镜像。以下安装方式从 npm 官方源按子模块的依赖声明解析，不会修改原来的锁文件。
 
 ~~~sh
 cd api
@@ -67,27 +73,36 @@ npm install --omit=dev --ignore-scripts --package-lock=false --registry=https://
 npm start
 ~~~
 
-回到项目根目录，把 [src/api/http.js](src/api/http.js) 的 baseURL 改到你启动的 API。前端和 API 在同一台电脑时，可用实际的本机地址，例如 http://localhost:3000。再启动前端：
+**第二个终端：启动前端**
+
+回到项目根目录。把 [src/api/http.js](src/api/http.js) 的 `baseURL` 填成实际启动的 API 地址。同一台电脑上可以用 `http://localhost:3000`，端口以 API 终端为准。
 
 ~~~sh
 pnpm serve
 ~~~
 
-使用终端显示的前端地址预览。电脑上可以打开开发者工具切换手机视口。
+打开前端终端显示的地址。在桌面浏览器里，可以先切到手机视口，再从搜索开始走一遍上面的操作。
 
 ### 页面能打开，搜索没有结果
 
-先在同一台电脑上调通。分别核对两个终端的端口，在浏览器「网络」面板看搜索请求去了哪里。如果电脑可用而手机不可用，确认手机和电脑在同一局域网，并把手机访问的前端地址及 API 的 baseURL 指向电脑的局域网地址，各自保留端口。
+<details>
+  <summary>🔎 展开排查步骤</summary>
 
-GitHub Pages 放的是项目介绍和截图。应用的搜索、登录和实际播放依赖 API 与上游服务。API 原仓库已归档，运行时的接口和曲目可用性取决于上游。
+先在运行服务的那台电脑上打开页面。在浏览器「网络」面板找到搜索请求，确认它指向 API 端口。前端能加载只说明页面服务已启动。若请求已经到了 API，再查 API 终端的错误。
+
+电脑上可用、手机上不可用时，确认两台设备在同一局域网。手机访问的前端地址和前端配置里的 API 地址都应使用电脑的局域网地址，并分别保留各自的端口。
+
+</details>
 
 ## 源码导航
 
-| 从哪里入手 | 能看到什么 |
+| 入口 | 内容 |
 | --- | --- |
-| [src/App.vue](src/App.vue) | 应用框架、迷你播放器、播放列表入口 |
-| [src/components/bigPlayer.vue](src/components/bigPlayer.vue) | 黑胶播放页、唱片与切歌交互 |
-| [src/components/son/lyricRendering.vue](src/components/son/lyricRendering.vue) | 逐句歌词显示和点击定位 |
-| [src/views/](src/views/) | 发现、搜索、歌单、专辑、歌手页面 |
-| [src/api/](src/api/) | 前端 API 地址与请求封装 |
+| [src/App.vue](src/App.vue) | 根组件、迷你播放器和播放列表入口 |
+| [src/views/](src/views/) | 发现、搜索、歌单、专辑和歌手页面 |
+| [src/store/](src/store/) | 播放与界面使用的 Vuex 状态 |
+| [src/router/](src/router/) | 页面路由 |
+| [src/api/](src/api/) | API 地址、请求与接口封装 |
+| [package.json](package.json) | Vue 2、Vant、Swiper 等依赖和可用命令 |
 
+遇到问题时，欢迎在 [Issues](https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/issues) 说明使用的浏览器、前端和 API 版本，以及卡在搜索、选曲还是歌词哪一步。
