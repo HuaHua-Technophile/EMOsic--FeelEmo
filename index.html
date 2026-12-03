@@ -46,6 +46,7 @@
             <a class="button" href="#gallery">看界面预览 <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/main/README.md">阅读项目文档 <span aria-hidden="true">↗</span></a>
           </div>
+          <p class="hero-note">这是项目介绍页。播放器在本地配置 API 后运行。</p>
         </div>
         <figure class="hero-visual">
           <div class="art" aria-hidden="true">
@@ -85,7 +86,7 @@
             <h2 id="preview-title">同一个界面，<br>两种光线。</h2>
             <p>最初选了深紫和乳白：深夜收住界面的亮度，白天让内容轻一点。两套配色用在同一份搜索页布局里。</p>
             <p>半透明背景和过渡动效从播放器延伸到其他页面，尤其是展开黑胶与返回浏览时。</p>
-            <a class="text-link" href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/tree/main/src">查看前端源码 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#source">看看这些交互在源码里怎么做 <span aria-hidden="true">↓</span></a>
           </div>
           <div class="screens">
             <figure class="screen screen-dark">
@@ -104,12 +105,35 @@
           </div>
         </div>
       </section>
+      <section class="source-guide wrap" id="source" aria-labelledby="source-title">
+        <div class="source-intro">
+          <h2 id="source-title">从界面读到源码</h2>
+          <p>顺着这三个文件读，能看到迷你播放器、展开后的唱片界面和逐句歌词分别放在什么地方。</p>
+        </div>
+        <ol class="source-list">
+          <li>
+            <h3>先看底部播放器</h3>
+            <p>选曲后，继续浏览时可以用底部的迷你播放器。应用框架负责显示它和播放列表入口。</p>
+            <a href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/main/src/App.vue"><code>src/App.vue</code> <span aria-hidden="true">↗</span></a>
+          </li>
+          <li>
+            <h3>再展开黑胶播放页</h3>
+            <p>完整播放页把唱片、唱针和切歌手势放在同一处。想看播放界面怎样展开，从这里读起。</p>
+            <a href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/main/src/components/bigPlayer.vue"><code>bigPlayer.vue</code> <span aria-hidden="true">↗</span></a>
+          </li>
+          <li>
+            <h3>最后看歌词定位</h3>
+            <p>歌词组件处理逐句显示和点击定位。点中一句时，它把对应时间交给播放器。</p>
+            <a href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/main/src/components/son/lyricRendering.vue"><code>lyricRendering.vue</code> <span aria-hidden="true">↗</span></a>
+          </li>
+        </ol>
+      </section>
       <section class="setup" id="run" aria-labelledby="run-title">
         <div class="wrap setup-grid">
           <div>
             <h2 id="run-title">在本机试一试</h2>
             <p>项目用 Vue 2 和 Vant 2 搭建。先启动仓库锁定的 API 子模块，再把前端的 API 地址指向自己的环境。</p>
-            <p class="setup-note">搜索、登录和播放依赖后端与上游服务。API 子模块的原仓库已归档。</p>
+            <p class="setup-note">搜索、登录和播放依赖后端与上游服务。API 子模块的原仓库已归档。可以先看<a href="#faq">运行常见问题</a>。</p>
           </div>
           <div class="terminal">
             <div class="terminal-label"><span aria-hidden="true"></span>克隆仓库</div>
@@ -117,6 +141,23 @@
 cd EMOsic--FeelEmo</code></pre>
             <a href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/main/README.md#在本机运行">查看完整运行说明 <span aria-hidden="true">↗</span></a>
           </div>
+        </div>
+      </section>
+      <section class="questions wrap" id="faq" aria-labelledby="questions-title">
+        <h2 id="questions-title">试用前常问</h2>
+        <div class="question-list">
+          <details>
+            <summary>网页上可以搜歌或播放吗？</summary>
+            <p>这个页面展示项目与截图。运行播放器需要自行配置前端和 API，能否搜索或播放还要看上游服务是否可用。</p>
+          </details>
+          <details>
+            <summary>没有手机，怎么查看移动端界面？</summary>
+            <p>可直接点开<a href="#gallery">两张历史截图</a>。本地前端启动后，也可以在电脑浏览器的开发者工具切换到手机视口。</p>
+          </details>
+          <details>
+            <summary>初次运行时，页面没有数据怎么办？</summary>
+            <p>先检查 API 是否已启动、<code>baseURL</code> 是否指向它。在手机上调试时，地址应指向运行 API 的电脑。具体命令和旧镜像说明见<a href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/main/README.md#在本机运行">README 的运行步骤</a>。</p>
+          </details>
         </div>
       </section>
     </main>
