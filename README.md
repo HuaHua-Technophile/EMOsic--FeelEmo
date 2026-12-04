@@ -1,4 +1,6 @@
-# 依眸音乐 · EMOusic
+<a name="依眸音乐--emousic"></a>
+
+# 🎧 依眸音乐 · EMOusic
 
 <p align="center">
   <a href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">
@@ -9,15 +11,15 @@
 **依眸音乐是一款主要给手机浏览器用的 Vue 2 播放器。** 选一首歌，底部的小播放器会跟着你在发现页和搜索页之间走。想细听时就把唱片展开，也可以点歌词，回到想重听的那一句。
 
 <p align="center">
-  <a href="#界面预览">🎧 看两套主题</a> · <a href="#找到一首歌以后">💿 跟一首歌</a>
-</p>
-<p align="center">
-  <a href="#在本机运行">🛠️ 本机运行</a> · <a href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">项目介绍</a>
+  <a href="#界面预览"><strong>看两套主题</strong></a> · <a href="#找到一首歌以后">跟一首歌</a><br>
+  <a href="#在本机运行">本机运行</a> · <a href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">项目介绍</a>
 </p>
 
 > 🌙 静心感受深夜里的忧伤。这个播放器是我用 14 个夜晚做出来的。
 
-## 界面预览
+<a name="界面预览"></a>
+
+## 🌓 界面预览
 
 <p align="center">
   <a href="docs/showcase/theme-preview.jpg">
@@ -31,7 +33,11 @@
 
 我当时从酷狗音乐概念版、QQ 音乐、波点音乐和网易云音乐里找过参考。深紫和乳白是这套界面的底色，页面之间切换时，半透明面板还会露出下层内容。大播放器保留了唱片和唱针，歌词则做成左对齐，顺着每行读就行。
 
-## 找到一首歌以后
+<a name="找到一首歌以后"></a>
+
+## 💿 找到一首歌以后
+
+[![播放流程示意。先从搜索或歌单选中曲目，再打开底部迷你播放器，最后点击歌词跳到对应时间。](docs/showcase/listen-sequence.jpg)](docs/showcase/listen-sequence.jpg)
 
 可以从发现页的歌单开始，或者到搜索页按歌曲、专辑、歌手、歌单和用户找。要走一遍播放器的交互，在本机选一首能播放、带同步歌词的曲目，按下面三步看。
 
@@ -42,15 +48,20 @@
 > [!NOTE]
 > 项目介绍页可以直接看截图和交互说明。要搜索或播放，先启动本机前端和仓库锁定的 API 服务。这个 API 的上游项目已归档，接口和具体曲目的可用性取决于上游。
 
-## 顺着一首歌读代码
+<a name="顺着一首歌读代码"></a>
 
-| 想弄清什么 | 从哪里看 |
-| --- | --- |
-| 为什么选曲前没有迷你播放器？ | [应用框架](src/App.vue)根据选曲状态显示底部播放器。 |
-| 唱片的切换与唱针放在哪里？ | [完整播放页](src/components/bigPlayer.vue)把唱片、唱针和滑动切歌放在一起。 |
-| 点击歌词怎么跳到那一秒？ | [歌词组件](src/components/son/lyricRendering.vue)把那一行的时间交给播放器。 |
+## 🧭 顺着一首歌读代码
 
-## 在本机运行
+1. **选曲后才出现小播放器**  
+   [应用框架](src/App.vue)根据选曲状态显示底部播放器。
+2. **唱片、唱针和滑动切歌**  
+   [完整播放页](src/components/bigPlayer.vue)把三个交互放在一起。
+3. **点歌词跳到对应时间**  
+   [歌词组件](src/components/son/lyricRendering.vue)把这一行的时间交给播放器。
+
+<a name="在本机运行"></a>
+
+## 🛠️ 在本机运行
 
 需要 Git、Node.js（含 npm）和 pnpm。开两个终端，一个跑 API，一个跑前端。
 
@@ -94,7 +105,9 @@ pnpm serve
 
 </details>
 
-## 源码导航
+<a name="源码导航"></a>
+
+## 📂 源码导航
 
 | 入口 | 内容 |
 | --- | --- |
