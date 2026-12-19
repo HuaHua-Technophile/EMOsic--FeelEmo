@@ -2,8 +2,37 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (() => {
+      const key = 'appearance:' + location.pathname.replace(/index[.]html$/, '');
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      let mode;
+      try { mode = localStorage.getItem(key); } catch {}
+      if (!['light', 'dark'].includes(mode)) mode = 'auto';
+      function apply() {
+        const dark = mode === 'auto' ? media.matches : mode === 'dark';
+        document.documentElement.dataset.scheme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name=color-scheme]').content = dark ? 'dark' : 'only light';
+        document.querySelector('meta[name=theme-color]').content = dark ? '#151719' : '#ffffff';
+      }
+      apply();
+      media.addEventListener('change', apply);
+      document.addEventListener('DOMContentLoaded', () => {
+        const select = document.getElementById('appearance');
+        select.value = mode;
+        select.hidden = false;
+        select.addEventListener('change', () => {
+          mode = select.value;
+          try { localStorage.setItem(key, mode); } catch {}
+          apply();
+        });
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#20182c">
   <title>依眸音乐 · EMOusic</title>
   <meta name="description" content="依眸音乐是面向手机浏览器的 Vue 2 单页音乐项目。查看黑胶播放、逐句歌词、迷你播放器与明暗双主题的界面设计。">
   <link rel="canonical" href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">
@@ -21,7 +50,7 @@
   <meta name="twitter:description" content="为深夜设计的移动端音乐界面，带有黑胶播放页、逐句歌词与明暗双主题。">
   <meta name="twitter:image" content="https://huahua-technophile.github.io/EMOsic--FeelEmo/assets/emosic-cover.png">
   <meta name="twitter:image:alt" content="依眸音乐，深紫色背景与一张粉紫色唱片">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=scheme1">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body id="top">
@@ -33,6 +62,7 @@
         <a href="#gallery">界面预览</a>
         <a href="#run">本地运行</a>
         <a class="repo-link" href="https://github.com/HuaHua-Technophile/EMOsic--FeelEmo">GitHub <span aria-hidden="true">↗</span></a>
+        <select hidden id="appearance" aria-label="配色"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
       </nav>
     </header>
     <main id="content" tabindex="-1">
