@@ -2,8 +2,14 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="darkreader-lock">
-  <meta name="color-scheme" content="only light">
+  <meta name="color-scheme" content="only dark">
+  <style>
+    :root { color-scheme: only light; }
+    :root[data-scheme="dark"] { color-scheme: only dark; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-scheme]) { color-scheme: only dark; }
+    }
+  </style>
   <meta name="theme-color" content="#ffffff">
   <script>
     (() => {
@@ -15,7 +21,6 @@
       function apply() {
         const dark = mode === 'auto' ? media.matches : mode === 'dark';
         document.documentElement.dataset.scheme = dark ? 'dark' : 'light';
-        document.querySelector('meta[name=color-scheme]').content = dark ? 'dark' : 'only light';
         document.querySelector('meta[name=theme-color]').content = dark ? '#151719' : '#ffffff';
       }
       apply();
