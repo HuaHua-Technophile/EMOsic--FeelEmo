@@ -12,20 +12,22 @@
   <a href="#guide-2"><img alt="歌词同步" src="https://img.shields.io/badge/%E6%AD%8C%E8%AF%8D%E5%90%8C%E6%AD%A5-7250bd?style=flat-square"></a>
 </div>
 
-<table>
-<tr><td>
+<div align="center">
 
 **依眸音乐是一款主要给手机浏览器用的 Vue 2 播放器。** 选一首歌，底部的小播放器会跟着你在发现页和搜索页之间走。想细听时就把唱片展开，也可以点歌词，回到想重听的那一句。
+
+</div>
 
 <p align="center">
   <a href="#界面预览"><strong>看两套主题</strong></a> · <a href="#找到一首歌以后">跟一首歌</a><br>
   <a href="#在本机运行">本机运行</a> · <a href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">项目介绍</a>
 </p>
 
-</td></tr>
-</table>
+<div align="center">
 
-> 🌙 静心感受深夜里的忧伤。这个播放器是我用 14 个夜晚做出来的。
+*🌙 静心感受深夜里的忧伤。这个播放器是我用 14 个夜晚做出来的。*
+
+</div>
 
 <a name="界面预览"></a>
 
@@ -34,14 +36,22 @@
 ## 🌓 界面预览
 
 <p align="center">
-  <a href="docs/showcase/theme-preview.jpg">
-    <img src="docs/showcase/theme-preview.jpg" width="1040" alt="2023 年的两张搜索页截图。左为深紫，右为乳白，同一布局包含搜索建议、历史记录和热搜。">
+  <a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/EMOsic--FeelEmo@main/docs/showcase/theme-preview.jpg">
+    <img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/EMOsic--FeelEmo@main/docs/showcase/theme-preview.jpg" width="1040" alt="2023 年的两张搜索页截图。左为深紫，右为乳白，同一布局包含搜索建议、历史记录和热搜。">
   </a>
 </p>
 
+<div align="center">
+
 **同一个搜索页，两种夜色。** 左右对照用的是 2023 年原始界面截图，可以直接看出搜索框、历史与热搜榜在两套配色里的区别。封面上的唱片是后来为项目介绍制作的插画。
 
-[深色原图](docs/media/emosic-search-dark.png) · [浅色原图](docs/media/emosic-search-light.png) · [最初的界面档案](https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/690cd448592af3967557a7f0b24861636e8e8528/README.md#-项目预览)
+</div>
+
+<div align="center">
+
+[深色原图](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/EMOsic--FeelEmo@main/docs/media/emosic-search-dark.png) · [浅色原图](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/EMOsic--FeelEmo@main/docs/media/emosic-search-light.png) · [最初的界面档案](https://github.com/HuaHua-Technophile/EMOsic--FeelEmo/blob/690cd448592af3967557a7f0b24861636e8e8528/README.md#-项目预览)
+
+</div>
 
 我当时从酷狗音乐概念版、QQ 音乐、波点音乐和网易云音乐里找过参考。深紫和乳白是这套界面的底色，页面之间切换时，半透明面板还会露出下层内容。大播放器保留了唱片和唱针，歌词则做成左对齐，顺着每行读就行。
 
@@ -51,7 +61,11 @@
 
 ## 💿 找到一首歌以后
 
-[![播放流程示意。先从搜索或歌单选中曲目，再打开底部迷你播放器，最后点击歌词跳到对应时间。](docs/showcase/listen-sequence.jpg)](docs/showcase/listen-sequence.jpg)
+<div align="center">
+
+[![播放流程示意。先从搜索或歌单选中曲目，再打开底部迷你播放器，最后点击歌词跳到对应时间。](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/EMOsic--FeelEmo@main/docs/showcase/listen-sequence.jpg)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/EMOsic--FeelEmo@main/docs/showcase/listen-sequence.jpg)
+
+</div>
 
 可以从发现页的歌单开始，或者到搜索页按歌曲、专辑、歌手、歌单和用户找。要走一遍播放器的交互，在本机选一首能播放、带同步歌词的曲目，按下面三步看。
 
