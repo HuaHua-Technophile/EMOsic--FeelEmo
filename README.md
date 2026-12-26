@@ -1,12 +1,19 @@
-<a name="依眸音乐--emousic"></a>
-
-# 🎧 依眸音乐 · EMOusic
-
 <p align="center">
   <a href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">
     <img src="docs/showcase/readme-banner.jpg" width="1200" alt="项目插画，深紫色的唱片与唱针。">
   </a>
 </p>
+
+<h1 align="center"><a name="依眸音乐--emousic"></a><a name="-依眸音乐--emousic"></a>🎧 依眸音乐 · EMOusic</h1>
+
+<div align="center">
+  <a href="#guide-4"><img alt="Vue 2" src="https://img.shields.io/badge/Vue%202-6252ac?style=flat-square"></a>
+  <a href="#guide-1"><img alt="移动端" src="https://img.shields.io/badge/%E7%A7%BB%E5%8A%A8%E7%AB%AF-087c90?style=flat-square"></a>
+  <a href="#guide-2"><img alt="歌词同步" src="https://img.shields.io/badge/%E6%AD%8C%E8%AF%8D%E5%90%8C%E6%AD%A5-7250bd?style=flat-square"></a>
+</div>
+
+<table>
+<tr><td>
 
 **依眸音乐是一款主要给手机浏览器用的 Vue 2 播放器。** 选一首歌，底部的小播放器会跟着你在发现页和搜索页之间走。想细听时就把唱片展开，也可以点歌词，回到想重听的那一句。
 
@@ -15,9 +22,14 @@
   <a href="#在本机运行">本机运行</a> · <a href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">项目介绍</a>
 </p>
 
+</td></tr>
+</table>
+
 > 🌙 静心感受深夜里的忧伤。这个播放器是我用 14 个夜晚做出来的。
 
 <a name="界面预览"></a>
+
+<a name="guide-1"></a>
 
 ## 🌓 界面预览
 
@@ -34,6 +46,8 @@
 我当时从酷狗音乐概念版、QQ 音乐、波点音乐和网易云音乐里找过参考。深紫和乳白是这套界面的底色，页面之间切换时，半透明面板还会露出下层内容。大播放器保留了唱片和唱针，歌词则做成左对齐，顺着每行读就行。
 
 <a name="找到一首歌以后"></a>
+
+<a name="guide-2"></a>
 
 ## 💿 找到一首歌以后
 
@@ -60,6 +74,8 @@
    [歌词组件](src/components/son/lyricRendering.vue)把这一行的时间交给播放器。
 
 <a name="在本机运行"></a>
+
+<a name="guide-4"></a>
 
 ## 🛠️ 在本机运行
 
