@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://huahua-technophile.github.io/EMOsic--FeelEmo/">
-    <img src="docs/showcase/readme-banner.jpg" width="1200" alt="项目插画，深紫色的唱片与唱针。">
+    <img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/EMOsic--FeelEmo@main/docs/showcase/readme-banner.jpg" width="1200" alt="项目插画，深紫色的唱片与唱针。">
   </a>
 </p>
 
